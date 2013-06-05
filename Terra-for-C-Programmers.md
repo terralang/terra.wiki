@@ -62,6 +62,10 @@ Note: This page is about the actual terra code, used inside terra functions. Ter
     <td>a = &foo</td>
   </tr>
   <tr>
+    <td>Function Pointer Types</td>
+    <td>int (*fname)(bool, char)</td>
+    <td>fname : {bool, char}->int</td>
+  <tr>
     <td>Global Variable Declaration</td>
     <td>int foo = 10;</td>
     <td>global("foo", 10)</td>
