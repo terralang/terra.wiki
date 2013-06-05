@@ -65,6 +65,7 @@ Note: This page is about the actual terra code, used inside terra functions. Ter
     <td>Function Pointer Types</td>
     <td>int (*fname)(bool, char)</td>
     <td>fname : {bool, char}->int</td>
+    <td>Multi-returns are also possible, e.g. {bool, char}->{int,char}</td>
   <tr>
     <td>Global Variable Declaration</td>
     <td>int foo = 10;</td>
