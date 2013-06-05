@@ -2,7 +2,7 @@ Terra's features are very similar to C, and thus the easiest way to learn what t
 
 Note: This page is about the actual terra code, used inside terra functions. Terra has many more lua- and metaprogramming-related features not documented here.
 
-**Types**
+#Types
 <table>
   <tr>
     <th>C</th><th>terra</th>
@@ -14,7 +14,7 @@ Note: This page is about the actual terra code, used inside terra functions. Ter
   </tr></table><table>
 </table>
 
-**Features
+#Features
 <table>
   <tr>
     <th width=100>Feature</th><th>C</th><th>terra</th><th width=200>Remark</th>
@@ -62,10 +62,15 @@ Note: This page is about the actual terra code, used inside terra functions. Ter
     <td>a = &foo</td>
   </tr>
   <tr>
-    <td>Global Variables</td>
+    <td>Global Variable Declaration</td>
     <td>int foo = 10;</td>
     <td>global("foo", 10)</td>
     <td>Must be called in lua context</td>
+  </tr>
+  <tr>
+    <td>Access Global Variables</td>
+    <td>foo = 10; a = foo;</td>
+    <td>[foo] = 10; a = [foo]</td>
   </tr>
   <tr>
     <td>Include</td>
@@ -76,7 +81,7 @@ Note: This page is about the actual terra code, used inside terra functions. Ter
   <tr>
     <td>Linking</td>
     <td><i>ld on the command line</i></td>
-    <td>terralib.loadlibrary("libraryname")</td>
+    <td>terralib.linklibrary("libraryname")</td>
     <td>Must be called in lua context. See footnote [1]</td>
   </tr>
   <tr>
@@ -108,3 +113,26 @@ Note: This page is about the actual terra code, used inside terra functions. Ter
 * Embed terra into your C application, and link your required libraries while building it.
 
 To load libraries from your current working directory on linux, add it to your LD_LIBRARY_PATH environment variable.
+
+#Example
+Terra mixes lua with a low-level programming language, so it can be a bit confusing to set it up. Here's a "boilerplate" example to get you started.
+```lua
+-- include a few C headers
+local C = terralib.includec("stdio.h")
+local SDL = terralib.includec("SDL/SDL.h")
+
+-- include a C library
+terralib.linklibrary("libSDL.so")
+
+-- define a global
+global("foo", 50)
+
+terra main()
+	-- [ ] is called "escape", and allows us to access values in the
+	-- lua context. [ foo ] thus needs to be used to access the global
+	-- variable foo
+    C.printf("hello, world\nglobal foo=%d\n", [foo])
+end
+
+main()
+```
