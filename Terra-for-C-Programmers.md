@@ -15,7 +15,7 @@ Note: This page is about the actual terra code, used inside terra functions. Ter
 </table>
 
 #Features
-<table>
+<table style="border: 1pt solid;">
   <tr>
     <th width=100>Feature</th><th>C</th><th>terra</th><th width=200>Remark</th>
   </tr>
@@ -37,7 +37,7 @@ Note: This page is about the actual terra code, used inside terra functions. Ter
   <tr>
     <td>Strings</td>
     <td>int foo = "abc";</td>
-    <td>var foo = "abc"<br>var foo='abc'</td>
+    <td>var foo = "abc"<br>var foo= 'abc'</td>
     <td>As in lua, both " and ' can be used to delimit strings.</td>
   </tr>
   <tr>
@@ -71,6 +71,7 @@ Note: This page is about the actual terra code, used inside terra functions. Ter
     <td>Access Global Variables</td>
     <td>foo = 10; a = foo;</td>
     <td>[foo] = 10; a = [foo]</td>
+    <td>See <a href="https://github.com/zdevito/terra/wiki/Terra-for-C-Programmers#escapes">Escapes</a></td>
   </tr>
   <tr>
     <td>Include</td>
@@ -106,6 +107,12 @@ Note: This page is about the actual terra code, used inside terra functions. Ter
     <td>foo->bar</td>
     <td>foo.bar</td>
   </tr>
+  <tr>
+    <td>sizeof</td>
+    <td>sizeof(int);<br>sizeof(int*);</td>
+    <td>sizeof(int)<br>sizeof([&int])</td>
+    <td>See <a href="https://github.com/zdevito/terra/wiki/Terra-for-C-Programmers#escapes">Escapes</a></td>
+  </tr>
 </table>
 
 [1] Terra also has two more options for linking:
@@ -113,6 +120,13 @@ Note: This page is about the actual terra code, used inside terra functions. Ter
 * Embed terra into your C application, and link your required libraries while building it.
 
 To load libraries from your current working directory on linux, add it to your LD_LIBRARY_PATH environment variable.
+
+#Escapes
+One thing to look out for when using terra are escapes. They are explained in detail [here](http://terralang.org/api.html#escapes).
+
+In essence, any type and global variable in terra is a _lua_ value. The fact that something should be a lua value can be explicitly stated by surrounding it with [ ]. 
+
+Usually the compiler notices lua values by itself, e.g. ``var a : &int``, but in other cases you have to give it a helping hand, e.g. `sizeof([&int])` or `printf("%s\n", [myglobal])`.
 
 #Example
 Terra mixes lua with a low-level programming language, so it can be a bit confusing to set it up. Here's a "boilerplate" example to get you started.
@@ -128,9 +142,6 @@ terralib.linklibrary("libSDL.so")
 global("foo", 50)
 
 terra main()
-	-- [ ] is called "escape", and allows us to access values in the
-	-- lua context. [ foo ] thus needs to be used to access the global
-	-- variable foo
     C.printf("hello, world\nglobal foo=%d\n", [foo])
 end
 
