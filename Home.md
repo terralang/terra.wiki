@@ -1,3 +1,9 @@
-Welcome to the terra wiki!
+Welcome to the Terra wiki!
 
-[Terra for C Programmers](https://github.com/zdevito/terra/wiki/Terra-for-C-Programmers)
+Learning:
+
+* [Terra for C Programmers](https://github.com/zdevito/terra/wiki/Terra-for-C-Programmers)
+
+Resources:
+
+* [terra.vim](http://www.vim.org/scripts/script.php?script_id=4663)
