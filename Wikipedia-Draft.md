@@ -1,1 +1,1 @@
-Influenced by | C++, Lua, MetaOCaml
+Influenced by | C, C++, Lua, MetaOCaml
