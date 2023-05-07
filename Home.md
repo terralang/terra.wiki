@@ -1,7 +1,5 @@
 Welcome to the Terra wiki!
 
-[Installation Instructions on Windows](https://tracker.iplocation.net/jqdu/)
-
 Learning:
 
 * [Terra for C Programmers](https://github.com/zdevito/terra/wiki/Terra-for-C-Programmers)
